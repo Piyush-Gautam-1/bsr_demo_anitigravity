@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101C2C;
+  --color-navy-deep: #0B1420;
+  --color-navy-charcoal: #141B24;
+  --color-navy-card: #1A2433;
+  --color-navy-border: #243247;
+  --color-orange: #F28C28;
+  --color-orange-hover: #DC7B1B;
+  --color-surface: #F4F6F9;
+  --color-surface-alt: #F2F4F7;
+  --color-slate-muted: #5A6778;
+  --color-metallic: #94A3B8;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle engineering blueprint grid overlay used in Hero section matching Stitch design */
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Eyebrow indicator bar matching Stitch design */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background-color: var(--color-orange);
+}
+
+/* Subtle scroll reveal polish */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s ease-out both;
+}
+
+/* Image hover zoom utility */
+.gallery-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .gallery-img {
+  transform: scale(1.04);
+}
